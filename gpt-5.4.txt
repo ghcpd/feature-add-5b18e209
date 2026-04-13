@@ -1,0 +1,2204 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `9882d6bb-b9f5-4c69-9b55-8f9fa8d7bfe8`  
+> - **Started:** 4/13/2026, 5:48:42 AM  
+> - **Duration:** 2m 0s  
+> - **Exported:** 4/13/2026, 5:50:43 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2c03c7c0.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and checking the repo state so I can act on it directly.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2c03c7c0.txt.**
+
+/tmp/prompt_2c03c7c0.txt
+
+<details>
+<summary>70 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo  (read & edit files here)
+8. - Docker container: bugbash-53544d80  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Serialized field order is reversed after upgrading marshmallow
+12. 
+13. Hi, I just upgraded marshmallow to the latest version and I'm seeing a really strange issue. When I dump or load data using my schemas, the keys in the output dictionary come back in the wrong order — they're reversed from how I declared them.
+14. 
+15. For example, I have a schema like this:
+16. 
+17. ```python
+18. from marshmallow import Schema, fields
+19. 
+20. class UserSchema(Schema):
+21.     name = fields.String()
+22.     email = fields.String()
+23.     age = fields.Integer()
+24.     created = fields.DateTime()
+25. ```
+26. 
+27. Before the upgrade, `UserSchema().dump(user)` would give me keys in order: `name, email, age, created`. Now I'm getting them in reverse: `created, age, email, name`.
+28. 
+29. This is breaking my API tests because I compare the JSON output against expected snapshots, and all the keys are flipped. It also affects deserialization — when I load data, the resulting dict has keys in reverse declaration order too.
+30. 
+31. I also noticed that fields added via `Meta.include` (which used to come after the declared fields) are now showing up before them. So it seems like the entire ordering is backwards.
+32. 
+33. I'm running Python 3.10 on Linux. I thought maybe it was a Python version thing or some dict ordering change, but reverting marshmallow to the previous version fixes it immediately. My other dependencies haven't changed.
+34. 
+35. Is this an intentional change? I didn't see anything about field ordering in the changelog. It's really disruptive because a lot of my tests and downstream consumers rely on the field order being stable and matching declaration order.
+36. 
+37. Thanks for any help!
+38. 
+39. ## Setup (if needed)
+40. ```bash
+41. docker exec bugbash-53544d80 bash -c "cd /repo && pip install -e '.[dev]'"
+42. ```
+43. 
+44. ## Testing
+45. Files are bind-mounted — edits in /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo are immediately visible
+46. in the container. No sync step is needed.
+47. ```bash
+48. docker exec bugbash-53544d80 bash -c "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields -xvs"
+49. ```
+50. 
+51. ## Workflow
+52. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo.
+53. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+54. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+55.    - The test should FAIL on the current code and PASS after your fix.
+56.    - Run the test to confirm it fails.
+57. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo.
+58. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+59.    docker exec bugbash-53544d80 bash -c "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields -xvs"
+60. 6. **Iterate** until all tests pass.
+61. 7. **Remove Your Verification Test**: Revert ALL test changes.
+62.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo to revert each test file.
+63. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo && git diff` to output the final patch
+64.    (bug fix only, no test additions).
+65. 
+66. IMPORTANT:
+67. - Only modify files necessary to fix the bug.
+68. - The verification test is for development only — remove it before the final patch.
+69. - Ensure ALL existing tests still pass.
+70.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### 💬 Copilot
+
+I’ve got the brief. Next I’m tracing where schema fields are collected and reading the existing ordering tests so I can reproduce the regression cleanly.
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "FieldOrdering|IncludeOption|include|declared_fields|fields_dict|ordered",
+  "path": "/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests",
+  "output_mode": "content",
+  "glob": "tests/test_options.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:20:class TestFieldOrdering:
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:102:class TestIncludeOption:
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:107:            include = {"from": fields.Str()}
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:115:    def test_included_fields_ordered_after_declared_fields(self):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:121:                include = {
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:135:        # declared fields, then "included" fields
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:137:        assert list(AddFieldsOrdered._declared_fields.keys()) == expected_fields
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:147:        assert "email" in s._declared_fields
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:148:        assert "from" in s._declared_fields
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py:149:        assert isinstance(s._declared_fields["from"], fields.Str)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "declared_fields|include|SchemaMeta|__set_name__|creation_index|dict_class|ordered",
+  "path": "/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src",
+  "output_mode": "content",
+  "glob": "src/marshmallow/**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>64 lines</summary>
+
+```
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:34:from marshmallow.orderedset import OrderedSet
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:66:def _get_fields_by_mro(klass: SchemaMeta):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:69:    fields from ``_declared_fields`` if available, else use ``__dict__``.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:81:                getattr(base, "_declared_fields", base.__dict__),
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:89:class SchemaMeta(ABCMeta):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:91:    a ``_declared_fields`` attribute, which is a dictionary mapping attribute
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:99:    _declared_fields: dict[str, Field]
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:106:    ) -> SchemaMeta:
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:118:        # get_declared_fields
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:120:        # Add fields specified in the `include` class Meta option
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:121:        cls_fields += list(klass.opts.include.items())
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:123:        # Assign _declared_fields on class
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:124:        klass._declared_fields = mcs.get_declared_fields(
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:133:    def get_declared_fields(
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:135:        klass: SchemaMeta,
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:146:            by the ``include`` `class Meta <marshmallow.Schema.Meta>` option.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:217:        self.include = getattr(meta, "include", {})
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:225:class Schema(metaclass=SchemaMeta):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:269:    :param unknown: Whether to exclude, include, or raise an error for unknown
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:310:    dict_class: type[dict] = dict
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:313:    # These get set by SchemaMeta
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:315:    _declared_fields: dict[str, Field] = {}
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:356:        .. versionchanged:: 3.26.0 Deprecate ``ordered``. Field order is preserved by default.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:357:        .. versionremoved:: 4.0.0 Remove ``ordered``.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:361:        """Fields to include in the (de)serialized result"""
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:363:        """Fields to include in addition to the explicitly declared fields.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:367:        include: typing.ClassVar[dict[str, Field]]
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:368:        """Dictionary of additional fields to include in the schema. It is
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:392:        """If `True`, errors dictionaries will include the index of invalid items in a collection."""
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:398:        """Whether to exclude, include, or raise an error for unknown fields in the data.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:425:        self.declared_fields = copy.deepcopy(self._declared_fields)
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:539:        ret = self.dict_class()
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:616:        :param unknown: Whether to exclude, include, or raise an error for unknown
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:620:        :return: The deserialized data as `dict_class` instance or list of `dict_class`
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:642:        ret_d = self.dict_class()
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:725:        :param unknown: Whether to exclude, include, or raise an error for unknown
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:759:        :param unknown: Whether to exclude, include, or raise an error for unknown
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:804:                    if field_name in self.declared_fields:
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:805:                        field_obj = self.declared_fields[field_name]
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:862:        :param unknown: Whether to exclude, include, or raise an error for unknown
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:975:            original_options = getattr(self.declared_fields[key], option_name, ())
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:981:            setattr(self.declared_fields[key], option_name, new_options)
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:990:            available_field_names = self.set_class(self.declared_fields.keys())
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1013:        fields_dict = self.dict_class()
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1015:            field_obj = self.declared_fields[field_name]
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1019:        load_fields, dump_fields = self.dict_class(), self.dict_class()
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1135:                    if field_name in self.declared_fields:
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/constants.py:4:INCLUDE: typing.Final = "include"
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py:13:#     included in all copies or substantial portions of the Software.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py:93:    Useful for schemas that need deterministic, alphabetically-ordered
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:41:    from marshmallow.schema import Schema, SchemaMeta
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:527:    :param unknown: Whether to exclude, include, or raise an error for unknown
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:539:            | SchemaMeta
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:542:            | typing.Callable[[], Schema | SchemaMeta | str | dict[str, Field]]
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:571:            from marshmallow.schema import Schema, SchemaMeta  # noqa: PLC0415
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:574:            if callable(nested) and not isinstance(nested, SchemaMeta):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:698:        nested: Schema | SchemaMeta | str | typing.Callable[[], Schema],
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:1809:        consisting entirely of zeros included.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:1873:        consisting entirely of zeros included.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/validate.py:309:    the ``min`` bound is included in the range. If ``max_inclusive`` is not specified,
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/validate.py:310:    or is specified as `True`, then the ``max`` bound is included in the range.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/validate.py:316:    :param min_inclusive: Whether the `min` bound is included in the range.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/validate.py:317:    :param max_inclusive: Whether the `max` bound is included in the range.
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/types.py:27:UnknownOption: typing.TypeAlias = typing.Literal["exclude", "include", "raise"]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo**
+
+"src/marshmallow/**/*.py" in /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo
+
+<details>
+<summary>14 matches</summary>
+
+```
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/exceptions.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/__init__.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/constants.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/decorators.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/error_store.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/validate.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/utils.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/class_registry.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/types.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/experimental/__init__.py
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/experimental/context.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py (lines 60-170)
+
+<details>
+<summary>111 lines</summary>
+
+```
+60.             ret.append((field_name, field_value))
+61.     return ret
+62. 
+63. 
+64. # This function allows Schemas to inherit from non-Schema classes and ensures
+65. #   inheritance according to the MRO
+66. def _get_fields_by_mro(klass: SchemaMeta):
+67.     """Collect fields from a class, following its method resolution order. The
+68.     class itself is excluded from the search; only its parents are checked. Get
+69.     fields from ``_declared_fields`` if available, else use ``__dict__``.
+70. 
+71.     :param klass: Class whose fields to retrieve
+72.     """
+73.     mro = inspect.getmro(klass)
+74.     # Combine fields from all parents
+75.     # functools.reduce(operator.iadd, list_of_lists) is faster than sum(list_of_lists, [])
+76.     # Loop over mro in reverse to maintain correct order of fields
+77.     return functools.reduce(
+78.         operator.iadd,
+79.         (
+80.             _get_fields(
+81.                 getattr(base, "_declared_fields", base.__dict__),
+82.             )
+83.             for base in mro[:0:-1]
+84.         ),
+85.         [],
+86.     )
+87. 
+88. 
+89. class SchemaMeta(ABCMeta):
+90.     """Metaclass for the Schema class. Binds the declared fields to
+91.     a ``_declared_fields`` attribute, which is a dictionary mapping attribute
+92.     names to field objects. Also sets the ``opts`` class attribute, which is
+93.     the Schema class's `class Meta <marshmallow.Schema.Meta>` options.
+94.     """
+95. 
+96.     Meta: type
+97.     opts: typing.Any
+98.     OPTIONS_CLASS: type
+99.     _declared_fields: dict[str, Field]
+100. 
+101.     def __new__(
+102.         mcs,
+103.         name: str,
+104.         bases: tuple[type, ...],
+105.         attrs: dict[str, typing.Any],
+106.     ) -> SchemaMeta:
+107.         meta = attrs.get("Meta")
+108.         cls_fields = _get_fields(attrs)
+109.         # Remove fields from list of class attributes to avoid shadowing
+110.         # Schema attributes/methods in case of name conflict
+111.         for field_name, _ in cls_fields:
+112.             del attrs[field_name]
+113.         klass = super().__new__(mcs, name, bases, attrs)
+114.         inherited_fields = _get_fields_by_mro(klass)
+115. 
+116.         meta = klass.Meta
+117.         # Set klass.opts in __new__ rather than __init__ so that it is accessible in
+118.         # get_declared_fields
+119.         klass.opts = klass.OPTIONS_CLASS(meta)
+120.         # Add fields specified in the `include` class Meta option
+121.         cls_fields += list(klass.opts.include.items())
+122. 
+123.         # Assign _declared_fields on class
+124.         klass._declared_fields = mcs.get_declared_fields(
+125.             klass=klass,
+126.             cls_fields=cls_fields,
+127.             inherited_fields=inherited_fields,
+128.             dict_cls=dict,
+129.         )
+130.         return klass
+131. 
+132.     @classmethod
+133.     def get_declared_fields(
+134.         mcs,  # noqa: N804
+135.         klass: SchemaMeta,
+136.         cls_fields: list[tuple[str, Field]],
+137.         inherited_fields: list[tuple[str, Field]],
+138.         dict_cls: type[dict] = dict,
+139.     ) -> dict[str, Field]:
+140.         """Returns a dictionary of field_name => `Field` pairs declared on the class.
+141.         This is exposed mainly so that plugins can add additional fields, e.g. fields
+142.         computed from `class Meta <marshmallow.Schema.Meta>` options.
+143. 
+144.         :param klass: The class object.
+145.         :param cls_fields: The fields declared on the class, including those added
+146.             by the ``include`` `class Meta <marshmallow.Schema.Meta>` option.
+147.         :param inherited_fields: Inherited fields.
+148.         :param dict_cls: dict-like class to use for dict output Default to ``dict``.
+149.         """
+150.         return dict_cls(inherited_fields + cls_fields)
+151. 
+152.     def __init__(cls, name, bases, attrs):
+153.         super().__init__(name, bases, attrs)
+154.         if name and cls.opts.register:
+155.             class_registry.register(name, cls)
+156.         cls._hooks = cls.resolve_hooks()
+157. 
+158.     def resolve_hooks(cls) -> dict[str, list[tuple[str, bool, dict]]]:
+159.         """Add in the decorated processors
+160. 
+161.         By doing this after constructing the class, we let standard inheritance
+162.         do all the hard work.
+163.         """
+164.         mro = inspect.getmro(cls)
+165. 
+166.         hooks: dict[str, list[tuple[str, bool, dict]]] = defaultdict(list)
+167. 
+168.         for attr_name in dir(cls):
+169.             # Need to look up the actual descriptor, not whatever might be
+170.             # bound to the class. This needs to come from the __dict__ of the
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py (lines 1-170)
+
+<details>
+<summary>166 lines</summary>
+
+```
+1. import datetime as dt
+2. 
+3. from marshmallow import EXCLUDE, Schema, fields
+4. 
+5. 
+6. class UserSchema(Schema):
+7.     name = fields.String(allow_none=True)
+8.     email = fields.Email(allow_none=True)
+9.     age = fields.Integer()
+10.     created = fields.DateTime()
+11.     id = fields.Integer(allow_none=True)
+12.     homepage = fields.Url()
+13.     birthdate = fields.Date()
+14. 
+15. 
+16. class ProfileSchema(Schema):
+17.     user = fields.Nested(UserSchema)
+18. 
+19. 
+20. class TestFieldOrdering:
+21.     def test_declared_field_order_is_maintained_on_dump(self, user):
+22.         ser = UserSchema()
+23.         data = ser.dump(user)
+24.         keys = list(data)
+25.         assert keys == [
+26.             "name",
+27.             "email",
+28.             "age",
+29.             "created",
+30.             "id",
+31.             "homepage",
+32.             "birthdate",
+33.         ]
+34. 
+35.     def test_declared_field_order_is_maintained_on_load(self, serialized_user):
+36.         schema = UserSchema(unknown=EXCLUDE)
+37.         data = schema.load(serialized_user)
+38.         keys = list(data)
+39.         assert keys == [
+40.             "name",
+41.             "email",
+42.             "age",
+43.             "created",
+44.             "id",
+45.             "homepage",
+46.             "birthdate",
+47.         ]
+48. 
+49.     def test_nested_field_order_with_only_arg_is_maintained_on_dump(self, user):
+50.         schema = ProfileSchema()
+51.         data = schema.dump({"user": user})
+52.         user_data = data["user"]
+53.         keys = list(user_data)
+54.         assert keys == [
+55.             "name",
+56.             "email",
+57.             "age",
+58.             "created",
+59.             "id",
+60.             "homepage",
+61.             "birthdate",
+62.         ]
+63. 
+64.     def test_nested_field_order_with_only_arg_is_maintained_on_load(self):
+65.         schema = ProfileSchema()
+66.         data = schema.load(
+67.             {
+68.                 "user": {
+69.                     "name": "Foo",
+70.                     "email": "Foo@bar.com",
+71.                     "age": 42,
+72.                     "created": dt.datetime.now().isoformat(),
+73.                     "id": 123,
+74.                     "homepage": "http://foo.com",
+75.                     "birthdate": dt.datetime.now().date().isoformat(),
+76.                 }
+77.             }
+78.         )
+79.         user_data = data["user"]
+80.         keys = list(user_data)
+81.         assert keys == [
+82.             "name",
+83.             "email",
+84.             "age",
+85.             "created",
+86.             "id",
+87.             "homepage",
+88.             "birthdate",
+89.         ]
+90. 
+91.     def test_nested_field_order_with_exclude_arg_is_maintained(self, user):
+92.         class HasNestedExclude(Schema):
+93.             user = fields.Nested(UserSchema, exclude=("birthdate",))
+94. 
+95.         ser = HasNestedExclude()
+96.         data = ser.dump({"user": user})
+97.         user_data = data["user"]
+98.         keys = list(user_data)
+99.         assert keys == ["name", "email", "age", "created", "id", "homepage"]
+100. 
+101. 
+102. class TestIncludeOption:
+103.     class AddFieldsSchema(Schema):
+104.         name = fields.Str()
+105. 
+106.         class Meta:
+107.             include = {"from": fields.Str()}
+108. 
+109.     def test_fields_are_added(self):
+110.         s = self.AddFieldsSchema()
+111.         in_data = {"name": "Steve", "from": "Oskosh"}
+112.         result = s.load({"name": "Steve", "from": "Oskosh"})
+113.         assert result == in_data
+114. 
+115.     def test_included_fields_ordered_after_declared_fields(self):
+116.         class AddFieldsOrdered(Schema):
+117.             name = fields.Str()
+118.             email = fields.Str()
+119. 
+120.             class Meta:
+121.                 include = {
+122.                     "from": fields.Str(),
+123.                     "in": fields.Str(),
+124.                     "@at": fields.Str(),
+125.                 }
+126. 
+127.         s = AddFieldsOrdered()
+128.         in_data = {
+129.             "name": "Steve",
+130.             "from": "Oskosh",
+131.             "email": "steve@steve.steve",
+132.             "in": "VA",
+133.             "@at": "Charlottesville",
+134.         }
+135.         # declared fields, then "included" fields
+136.         expected_fields = ["name", "email", "from", "in", "@at"]
+137.         assert list(AddFieldsOrdered._declared_fields.keys()) == expected_fields
+138. 
+139.         result = s.load(in_data)
+140.         assert list(result.keys()) == expected_fields
+141. 
+142.     def test_added_fields_are_inherited(self):
+143.         class AddFieldsChild(self.AddFieldsSchema):  # type: ignore[name-defined]
+144.             email = fields.Str()
+145. 
+146.         s = AddFieldsChild()
+147.         assert "email" in s._declared_fields
+148.         assert "from" in s._declared_fields
+149.         assert isinstance(s._declared_fields["from"], fields.Str)
+150. 
+151. 
+152. class TestManyOption:
+153.     class ManySchema(Schema):
+154.         foo = fields.Str()
+155. 
+156.         class Meta:
+157.             many = True
+158. 
+159.     def test_many_by_default(self):
+160.         test = self.ManySchema()
+161.         assert test.load([{"foo": "bar"}]) == [{"foo": "bar"}]
+162. 
+163.     def test_explicit_single(self):
+164.         test = self.ManySchema(many=False)
+165.         assert test.load({"foo": "bar"}) == {"foo": "bar"}
+166.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+The metaclass path looks suspicious: the MRO collector claims it preserves declaration order while iterating bases in reverse. I’m reading the helper and then I’ll add a temporary repro test to pin the failure down.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py (lines 1-65)
+
+<details>
+<summary>65 lines</summary>
+
+```
+1. """The `Schema <marshmallow.Schema>` class, including its metaclass and options (`class Meta <marshmallow.Schema.Meta>`)."""
+2. 
+3. # ruff: noqa: SLF001
+4. from __future__ import annotations
+5. 
+6. import copy
+7. import datetime as dt
+8. import decimal
+9. import functools
+10. import inspect
+11. import ipaddress
+12. import json
+13. import operator
+14. import typing
+15. import uuid
+16. from abc import ABCMeta
+17. from collections import defaultdict
+18. from collections.abc import Mapping, Sequence
+19. from itertools import zip_longest
+20. 
+21. from marshmallow import class_registry, types
+22. from marshmallow import fields as ma_fields
+23. from marshmallow.constants import EXCLUDE, INCLUDE, RAISE, missing
+24. from marshmallow.decorators import (
+25.     POST_DUMP,
+26.     POST_LOAD,
+27.     PRE_DUMP,
+28.     PRE_LOAD,
+29.     VALIDATES,
+30.     VALIDATES_SCHEMA,
+31. )
+32. from marshmallow.error_store import ErrorStore
+33. from marshmallow.exceptions import SCHEMA, StringNotCollectionError, ValidationError
+34. from marshmallow.orderedset import OrderedSet
+35. from marshmallow.utils import (
+36.     get_value,
+37.     is_collection,
+38.     is_sequence_but_not_string,
+39.     set_value,
+40. )
+41. 
+42. if typing.TYPE_CHECKING:
+43.     from marshmallow.fields import Field
+44. 
+45. 
+46. def _get_fields(attrs) -> list[tuple[str, Field]]:
+47.     """Get fields from a class
+48. 
+49.     :param attrs: Mapping of class attributes
+50.     """
+51.     ret = []
+52.     for field_name, field_value in attrs.items():
+53.         if isinstance(field_value, type) and issubclass(field_value, ma_fields.Field):
+54.             raise TypeError(
+55.                 f'Field for "{field_name}" must be declared as a '
+56.                 "Field instance, not a class. "
+57.                 f'Did you mean "fields.{field_value.__name__}()"?'
+58.             )
+59.         if isinstance(field_value, ma_fields.Field):
+60.             ret.append((field_name, field_value))
+61.     return ret
+62. 
+63. 
+64. # This function allows Schemas to inherit from non-Schema classes and ensures
+65. #   inheritance according to the MRO
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `bash`
+
+**Run targeted regression tests**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields -xvs"
+
+<details>
+<summary>40 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump FAILED
+
+=================================== FAILURES ===================================
+______ TestFieldOrdering.test_declared_field_order_is_maintained_on_dump _______
+
+self = <tests.test_options.TestFieldOrdering object at 0x7e06052e7730>
+user = <User Monty>
+
+    def test_declared_field_order_is_maintained_on_dump(self, user):
+        ser = UserSchema()
+        data = ser.dump(user)
+        keys = list(data)
+>       assert keys == [
+            "name",
+            "email",
+            "age",
+            "created",
+            "id",
+            "homepage",
+            "birthdate",
+        ]
+E       AssertionError: assert ['birthdate',... 'email', ...] == ['name', 'ema...omepage', ...]
+E         
+E         At index 0 diff: 'birthdate' != 'name'
+E         
+E         Full diff:
+E           [
+E         +     'birthdate',
+E         +     'homepage',...
+E         
+E         ...Full output truncated (12 lines hidden), use '-vv' to show
+
+tests/test_options.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.05s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "creation_index|_creation_index|sort\\(|reversed\\(|items\\(\\)",
+  "path": "/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow",
+  "output_mode": "content",
+  "glob": "src/marshmallow/**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>18 lines</summary>
+
+```
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/error_store.py:33:        return {key: copy_containers(val) for key, val in errors.items()}
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/error_store.py:58:            for key, val in errors2.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:52:    for field_name, field_value in attrs.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:121:        cls_fields += list(klass.opts.include.items())
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:192:                for tag, config in hook_config.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:445:        for cls in reversed(self.__class__.__mro__):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:540:        for attr_name, field_obj in self.dump_fields.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:648:            for attr_name, field_obj in self.load_fields.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:694:                    for field_name, field_obj in self.load_fields.items()
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:973:        for key, options in iter(nested_options.items()):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1020:        for field_name, field_obj in fields_dict.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1028:            for name, field_obj in dump_fields.items()
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:1040:        load_attributes = [obj.attribute or name for name, obj in load_fields.items()]
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:236:        for cls in reversed(self.__class__.__mro__):
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:1677:            for k, v in value.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:1681:            for k, v in value.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:1708:            for k, v in value.items():
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/fields.py:1712:            for key, val in value.items():
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Inspect blame for ordering helper**
+
+$ git --no-pager blame -L 66,86 src/marshmallow/schema.py
+
+<details>
+<summary>22 lines</summary>
+
+```
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 66) def _get_fields_by_mro(klass: SchemaMeta):
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 67)     """Collect fields from a class, following its method resolution order. The
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 68)     class itself is excluded from the search; only its parents are checked. Get
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 69)     fields from ``_declared_fields`` if available, else use ``__dict__``.
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 70) 
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 71)     :param klass: Class whose fields to retrieve
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 72)     """
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 73)     mro = inspect.getmro(klass)
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 74)     # Combine fields from all parents
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 75)     # functools.reduce(operator.iadd, list_of_lists) is faster than sum(list_of_lists, [])
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 76)     # Loop over mro in reverse to maintain correct order of fields
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 77)     return functools.reduce(
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 78)         operator.iadd,
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 79)         (
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 80)             _get_fields(
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 81)                 getattr(base, "_declared_fields", base.__dict__),
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 82)             )
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 83)             for base in mro[:0:-1]
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 84)         ),
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 85)         [],
+^97e9b26 (Copilot CLI 2026-04-13 05:48:29 +0000 86)     )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+The failing behavior isn’t explained by the MRO helper alone, so I’m following the field list through schema initialization to find where the reversal is actually introduced.
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py (lines 420-1060)
+
+<details>
+<summary>491 lines</summary>
+
+```
+420.         if only is not None and not is_collection(only):
+421.             raise StringNotCollectionError('"only" should be a list of strings')
+422.         if not is_collection(exclude):
+423.             raise StringNotCollectionError('"exclude" should be a list of strings')
+424.         # copy declared fields from metaclass
+425.         self.declared_fields = copy.deepcopy(self._declared_fields)
+426.         self.many = self.opts.many if many is None else many
+427.         self.only = only
+428.         self.exclude: set[typing.Any] | typing.MutableSet[typing.Any] = set(
+429.             self.opts.exclude
+430.         ) | set(exclude)
+431.         self.load_only = set(load_only) or set(self.opts.load_only)
+432.         self.dump_only = set(dump_only) or set(self.opts.dump_only)
+433.         self.partial = partial
+434.         self.unknown: types.UnknownOption = (
+435.             self.opts.unknown if unknown is None else unknown
+436.         )
+437.         self._normalize_nested_options()
+438.         #: Dictionary mapping field_names -> :class:`Field` objects
+439.         self.fields: dict[str, Field] = {}
+440.         self.load_fields: dict[str, Field] = {}
+441.         self.dump_fields: dict[str, Field] = {}
+442.         self._init_fields()
+443.         messages = {}
+444.         messages.update(self._default_error_messages)
+445.         for cls in reversed(self.__class__.__mro__):
+446.             messages.update(getattr(cls, "error_messages", {}))
+447.         messages.update(self.error_messages or {})
+448.         self.error_messages = messages
+449. 
+450.     def __repr__(self) -> str:
+451.         return f"<{self.__class__.__name__}(many={self.many})>"
+452. 
+453.     @classmethod
+454.     def from_dict(
+455.         cls,
+456.         fields: dict[str, Field],
+457.         *,
+458.         name: str = "GeneratedSchema",
+459.     ) -> type[Schema]:
+460.         """Generate a `Schema <marshmallow.Schema>` class given a dictionary of fields.
+461. 
+462.         .. code-block:: python
+463. 
+464.             from marshmallow import Schema, fields
+465. 
+466.             PersonSchema = Schema.from_dict({"name": fields.Str()})
+467.             print(PersonSchema().load({"name": "David"}))  # => {'name': 'David'}
+468. 
+469.         Generated schemas are not added to the class registry and therefore cannot
+470.         be referred to by name in `Nested` fields.
+471. 
+472. 
+473.         :param fields: Dictionary mapping field names to field instances.
+474.         :param name: Optional name for the class, which will appear in
+475.             the ``repr`` for the class.
+476. 
+477.         .. versionadded:: 3.0.0
+478.         """
+479.         Meta = type(
+480.             "GeneratedMeta", (getattr(cls, "Meta", object),), {"register": False}
+481.         )
+482.         return type(name, (cls,), {**fields.copy(), "Meta": Meta})
+483. 
+484.     ##### Override-able methods #####
+485. 
+486.     def handle_error(
+487.         self, error: ValidationError, data: typing.Any, *, many: bool, **kwargs
+488.     ):
+489.         """Custom error handler function for the schema.
+490. 
+491.         :param error: The `ValidationError` raised during (de)serialization.
+492.         :param data: The original input data.
+493.         :param many: Value of ``many`` on dump or load.
+494.         :param partial: Value of ``partial`` on load.
+495. 
+496.         .. versionchanged:: 3.0.0rc9
+497.             Receives `many` and `partial` (on deserialization) as keyword arguments.
+498.         """
+499. 
+500.     def get_attribute(self, obj: typing.Any, attr: str, default: typing.Any):
+501.         """Defines how to pull values from an object to serialize.
+502. 
+503.         .. versionchanged:: 3.0.0a1
+504.             Changed position of ``obj`` and ``attr``.
+505.         """
+506.         return get_value(obj, attr, default)
+507. 
+508.     ##### Serialization/Deserialization API #####
+509. 
+510.     @staticmethod
+511.     def _call_and_store(getter_func, data, *, field_name, error_store, index=None):
+512.         """Call ``getter_func`` with ``data`` as its argument, and store any `ValidationErrors`.
+513. 
+514.         :param getter_func: Function for getting the serialized/deserialized
+515.             value from ``data``.
+516.         :param data: The data passed to ``getter_func``.
+517.         :param field_name: Field name.
+518.         :param index: Index of the item being validated, if validating a collection,
+519.             otherwise `None`.
+520.         """
+521.         try:
+522.             value = getter_func(data)
+523.         except ValidationError as error:
+524.             error_store.store_error(error.messages, field_name, index=index)
+525.             # When a Nested field fails validation, the marshalled data is stored
+526.             # on the ValidationError's valid_data attribute
+527.             return error.valid_data or missing
+528.         return value
+529. 
+530.     def _serialize(self, obj: typing.Any, *, many: bool = False):
+531.         """Serialize ``obj``.
+532. 
+533.         :param obj: The object(s) to serialize.
+534.         :param many: `True` if ``data`` should be serialized as a collection.
+535.         :return: A dictionary of the serialized data
+536.         """
+537.         if many and obj is not None:
+538.             return [self._serialize(d, many=False) for d in obj]
+539.         ret = self.dict_class()
+540.         for attr_name, field_obj in self.dump_fields.items():
+541.             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+542.             if value is missing:
+543.                 continue
+544.             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+545.             ret[key] = value
+546.         return ret
+547. 
+548.     def dump(self, obj: typing.Any, *, many: bool | None = None):
+549.         """Serialize an object to native Python data types according to this
+550.         Schema's fields.
+551. 
+552.         :param obj: The object to serialize.
+553.         :param many: Whether to serialize `obj` as a collection. If `None`, the value
+554.             for `self.many` is used.
+555.         :return: Serialized data
+556. 
+557.         .. versionchanged:: 3.0.0b7
+558.             This method returns the serialized data rather than a ``(data, errors)`` tuple.
+559.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+560.             if ``obj`` is invalid.
+561.         .. versionchanged:: 3.0.0rc9
+562.             Validation no longer occurs upon serialization.
+563.         """
+564.         many = self.many if many is None else bool(many)
+565.         if self._hooks[PRE_DUMP]:
+566.             processed_obj = self._invoke_dump_processors(
+567.                 PRE_DUMP, obj, many=many, original_data=obj
+568.             )
+569.         else:
+570.             processed_obj = obj
+571. 
+572.         result = self._serialize(processed_obj, many=many)
+573. 
+574.         if self._hooks[POST_DUMP]:
+575.             result = self._invoke_dump_processors(
+576.                 POST_DUMP, result, many=many, original_data=obj
+577.             )
+578. 
+579.         return result
+580. 
+581.     def dumps(self, obj: typing.Any, *args, many: bool | None = None, **kwargs):
+582.         """Same as :meth:`dump`, except return a JSON-encoded string.
+583. 
+584.         :param obj: The object to serialize.
+585.         :param many: Whether to serialize `obj` as a collection. If `None`, the value
+586.             for `self.many` is used.
+587.         :return: A ``json`` string
+588. 
+589.         .. versionchanged:: 3.0.0b7
+590.             This method returns the serialized data rather than a ``(data, errors)`` tuple.
+591.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+592.             if ``obj`` is invalid.
+593.         """
+594.         serialized = self.dump(obj, many=many)
+595.         return self.opts.render_module.dumps(serialized, *args, **kwargs)
+596. 
+597.     def _deserialize(
+598.         self,
+599.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+600.         *,
+601.         error_store: ErrorStore,
+602.         many: bool = False,
+603.         partial=None,
+604.         unknown: types.UnknownOption = RAISE,
+605.         index=None,
+606.     ) -> typing.Any | list[typing.Any]:
+607.         """Deserialize ``data``.
+608. 
+609.         :param data: The data to deserialize.
+610.         :param error_store: Structure to store errors.
+611.         :param many: `True` if ``data`` should be deserialized as a collection.
+612.         :param partial: Whether to ignore missing fields and not require
+613.             any fields declared. Propagates down to ``Nested`` fields as well. If
+614.             its value is an iterable, only missing fields listed in that iterable
+615.             will be ignored. Use dot delimiters to specify nested fields.
+616.         :param unknown: Whether to exclude, include, or raise an error for unknown
+617.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+618.         :param index: Index of the item being serialized (for storing errors) if
+619.             serializing a collection, otherwise `None`.
+620.         :return: The deserialized data as `dict_class` instance or list of `dict_class`
+621.         instances if `many` is `True`.
+622.         """
+623.         index_errors = self.opts.index_errors
+624.         index = index if index_errors else None
+625.         if many:
+626.             if not is_sequence_but_not_string(data):
+627.                 error_store.store_error([self.error_messages["type"]], index=index)
+628.                 ret_l = []
+629.             else:
+630.                 ret_l = [
+631.                     self._deserialize(
+632.                         d,
+633.                         error_store=error_store,
+634.                         many=False,
+635.                         partial=partial,
+636.                         unknown=unknown,
+637.                         index=idx,
+638.                     )
+639.                     for idx, d in enumerate(data)
+640.                 ]
+641.             return ret_l
+642.         ret_d = self.dict_class()
+643.         # Check data is a dict
+644.         if not isinstance(data, Mapping):
+645.             error_store.store_error([self.error_messages["type"]], index=index)
+646.         else:
+647.             partial_is_collection = is_collection(partial)
+648.             for attr_name, field_obj in self.load_fields.items():
+649.                 field_name = (
+650.                     field_obj.data_key if field_obj.data_key is not None else attr_name
+651.                 )
+652.                 raw_value = data.get(field_name, missing)
+653.                 if raw_value is missing:
+654.                     # Ignore missing field if we're allowed to.
+655.                     if partial is True or (
+656.                         partial_is_collection and attr_name in partial
+657.                     ):
+658.                         continue
+659.                 d_kwargs = {}
+660.                 # Allow partial loading of nested schemas.
+661.                 if partial_is_collection:
+662.                     prefix = attr_name + "."
+663.                     len_prefix = len(prefix)
+664.                     sub_partial = [
+665.                         f[len_prefix:] for f in partial if f.startswith(prefix)
+666.                     ]
+667.                     d_kwargs["partial"] = sub_partial
+668.                 elif partial is not None:
+669.                     d_kwargs["partial"] = partial
+670. 
+671.                 def getter(
+672.                     val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+673.                 ):
+674.                     return field_obj.deserialize(
+675.                         val,
+676.                         field_name,
+677.                         data,
+678.                         **d_kwargs,
+679.                     )
+680. 
+681.                 value = self._call_and_store(
+682.                     getter_func=getter,
+683.                     data=raw_value,
+684.                     field_name=field_name,
+685.                     error_store=error_store,
+686.                     index=index,
+687.                 )
+688.                 if value is not missing:
+689.                     key = field_obj.attribute or attr_name
+690.                     set_value(ret_d, key, value)
+691.             if unknown != EXCLUDE:
+692.                 fields = {
+693.                     field_obj.data_key if field_obj.data_key is not None else field_name
+694.                     for field_name, field_obj in self.load_fields.items()
+695.                 }
+696.                 for key in set(data) - fields:
+697.                     value = data[key]
+698.                     if unknown == INCLUDE:
+699.                         ret_d[key] = value
+700.                     elif unknown == RAISE:
+701.                         error_store.store_error(
+702.                             [self.error_messages["unknown"]],
+703.                             key,
+704.                             (index if index_errors else None),
+705.                         )
+706.         return ret_d
+707. 
+708.     def load(
+709.         self,
+710.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+711.         *,
+712.         many: bool | None = None,
+713.         partial: bool | types.StrSequenceOrSet | None = None,
+714.         unknown: types.UnknownOption | None = None,
+715.     ):
+716.         """Deserialize a data structure to an object defined by this Schema's fields.
+717. 
+718.         :param data: The data to deserialize.
+719.         :param many: Whether to deserialize `data` as a collection. If `None`, the
+720.             value for `self.many` is used.
+721.         :param partial: Whether to ignore missing fields and not require
+722.             any fields declared. Propagates down to ``Nested`` fields as well. If
+723.             its value is an iterable, only missing fields listed in that iterable
+724.             will be ignored. Use dot delimiters to specify nested fields.
+725.         :param unknown: Whether to exclude, include, or raise an error for unknown
+726.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+727.             If `None`, the value for `self.unknown` is used.
+728.         :return: Deserialized data
+729. 
+730.         .. versionchanged:: 3.0.0b7
+731.             This method returns the deserialized data rather than a ``(data, errors)`` tuple.
+732.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+733.             if invalid data are passed.
+734.         """
+735.         return self._do_load(
+736.             data, many=many, partial=partial, unknown=unknown, postprocess=True
+737.         )
+738. 
+739.     def loads(
+740.         self,
+741.         s: str | bytes | bytearray,
+742.         /,
+743.         *,
+744.         many: bool | None = None,
+745.         partial: bool | types.StrSequenceOrSet | None = None,
+746.         unknown: types.UnknownOption | None = None,
+747.         **kwargs,
+748.     ):
+749.         """Same as :meth:`load`, except it uses `marshmallow.Schema.Meta.render_module` to deserialize
+750.         the passed string before passing data to :meth:`load`.
+751. 
+752.         :param s: A string of the data to deserialize.
+753.         :param many: Whether to deserialize `obj` as a collection. If `None`, the
+754.             value for `self.many` is used.
+755.         :param partial: Whether to ignore missing fields and not require
+756.             any fields declared. Propagates down to ``Nested`` fields as well. If
+757.             its value is an iterable, only missing fields listed in that iterable
+758.             will be ignored. Use dot delimiters to specify nested fields.
+759.         :param unknown: Whether to exclude, include, or raise an error for unknown
+760.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+761.             If `None`, the value for `self.unknown` is used.
+762.         :return: Deserialized data
+763. 
+764.         .. versionchanged:: 3.0.0b7
+765.             This method returns the deserialized data rather than a ``(data, errors)`` tuple.
+766.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+767.             if invalid data are passed.
+768.         .. versionchanged:: 4.0.0
+769.             Rename ``json_module`` parameter to ``s``.
+770.         """
+771.         data = self.opts.render_module.loads(s, **kwargs)
+772.         return self.load(data, many=many, partial=partial, unknown=unknown)
+773. 
+774.     def _run_validator(
+775.         self,
+776.         validator_func: types.SchemaValidator,
+777.         output,
+778.         *,
+779.         original_data,
+780.         error_store: ErrorStore,
+781.         many: bool,
+782.         partial: bool | types.StrSequenceOrSet | None,
+783.         unknown: types.UnknownOption | None,
+784.         pass_original: bool,
+785.         index: int | None = None,
+786.     ):
+787.         try:
+788.             if pass_original:  # Pass original, raw data (before unmarshalling)
+789.                 validator_func(
+790.                     output, original_data, partial=partial, many=many, unknown=unknown
+791.                 )
+792.             else:
+793.                 validator_func(output, partial=partial, many=many, unknown=unknown)
+794.         except ValidationError as err:
+795.             field_name = err.field_name
+796.             data_key: str
+797.             if field_name == SCHEMA:
+798.                 data_key = SCHEMA
+799.             else:
+800.                 field_obj: Field | None = None
+801.                 try:
+802.                     field_obj = self.fields[field_name]
+803.                 except KeyError:
+804.                     if field_name in self.declared_fields:
+805.                         field_obj = self.declared_fields[field_name]
+806.                 if field_obj:
+807.                     data_key = (
+808.                         field_obj.data_key
+809.                         if field_obj.data_key is not None
+810.                         else field_name
+811.                     )
+812.                 else:
+813.                     data_key = field_name
+814.             error_store.store_error(err.messages, data_key, index=index)
+815. 
+816.     def validate(
+817.         self,
+818.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+819.         *,
+820.         many: bool | None = None,
+821.         partial: bool | types.StrSequenceOrSet | None = None,
+822.     ) -> dict[str, list[str]]:
+823.         """Validate `data` against the schema, returning a dictionary of
+824.         validation errors.
+825. 
+826.         :param data: The data to validate.
+827.         :param many: Whether to validate `data` as a collection. If `None`, the
+828.             value for `self.many` is used.
+829.         :param partial: Whether to ignore missing fields and not require
+830.             any fields declared. Propagates down to ``Nested`` fields as well. If
+831.             its value is an iterable, only missing fields listed in that iterable
+832.             will be ignored. Use dot delimiters to specify nested fields.
+833.         :return: A dictionary of validation errors.
+834.         """
+835.         try:
+836.             self._do_load(data, many=many, partial=partial, postprocess=False)
+837.         except ValidationError as exc:
+838.             return typing.cast("dict[str, list[str]]", exc.messages)
+839.         return {}
+840. 
+841.     ##### Private Helpers #####
+842. 
+843.     def _do_load(
+844.         self,
+845.         data: (Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]]),
+846.         *,
+847.         many: bool | None = None,
+848.         partial: bool | types.StrSequenceOrSet | None = None,
+849.         unknown: types.UnknownOption | None = None,
+850.         postprocess: bool = True,
+851.     ):
+852.         """Deserialize `data`, returning the deserialized result.
+853.         This method is private API.
+854. 
+855.         :param data: The data to deserialize.
+856.         :param many: Whether to deserialize `data` as a collection. If `None`, the
+857.             value for `self.many` is used.
+858.         :param partial: Whether to validate required fields. If its
+859.             value is an iterable, only fields listed in that iterable will be
+860.             ignored will be allowed missing. If `True`, all fields will be allowed missing.
+861.             If `None`, the value for `self.partial` is used.
+862.         :param unknown: Whether to exclude, include, or raise an error for unknown
+863.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+864.             If `None`, the value for `self.unknown` is used.
+865.         :param postprocess: Whether to run post_load methods..
+866.         :return: Deserialized data
+867.         """
+868.         error_store = ErrorStore()
+869.         errors: dict[str, list[str]] = {}
+870.         many = self.many if many is None else bool(many)
+871.         unknown = self.unknown if unknown is None else unknown
+872.         if partial is None:
+873.             partial = self.partial
+874.         # Run preprocessors
+875.         if self._hooks[PRE_LOAD]:
+876.             try:
+877.                 processed_data = self._invoke_load_processors(
+878.                     PRE_LOAD,
+879.                     data,
+880.                     many=many,
+881.                     original_data=data,
+882.                     partial=partial,
+883.                     unknown=unknown,
+884.                 )
+885.             except ValidationError as err:
+886.                 errors = err.normalized_messages()
+887.                 result: list | dict | None = None
+888.         else:
+889.             processed_data = data
+890.         if not errors:
+891.             # Deserialize data
+892.             result = self._deserialize(
+893.                 processed_data,
+894.                 error_store=error_store,
+895.                 many=many,
+896.                 partial=partial,
+897.                 unknown=unknown,
+898.             )
+899.             # Run field-level validation
+900.             self._invoke_field_validators(
+901.                 error_store=error_store, data=result, many=many
+902.             )
+903.             # Run schema-level validation
+904.             if self._hooks[VALIDATES_SCHEMA]:
+905.                 field_errors = bool(error_store.errors)
+906.                 self._invoke_schema_validators(
+907.                     error_store=error_store,
+908.                     pass_collection=True,
+909.                     data=result,
+
+[Output truncated. Use view_range=[910, ...] to continue reading. File has at least 1255 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `bash`
+
+**Inspect runtime field ordering**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 - <<'PY'
+from marshmallow import Schema, fields
+class UserSchema(Schema):
+    name = fields.String()
+    email = fields.String()
+    age = fields.Integer()
+    created = fields.DateTime()
+print('declared', list(UserSchema._declared_fields))
+s = UserSchema()
+print('declared instance', list(s.declared_fields))
+print('fields', list(s.fields))
+print('dump_fields', list(s.dump_fields))
+print('load_fields', list(s.load_fields))
+PY"
+
+<details>
+<summary>6 lines</summary>
+
+```
+declared ['name', 'email', 'age', 'created']
+declared instance ['name', 'email', 'age', 'created']
+fields ['created', 'age', 'email', 'name']
+dump_fields ['created', 'age', 'email', 'name']
+load_fields ['created', 'age', 'email', 'name']
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py (lines 950-1045)
+
+<details>
+<summary>96 lines</summary>
+
+```
+950.         """
+951.         if self.only is not None:
+952.             # Apply the only option to nested fields.
+953.             self.__apply_nested_option("only", self.only, "intersection")
+954.             # Remove the child field names from the only option.
+955.             self.only = self.set_class([field.split(".", 1)[0] for field in self.only])
+956.         if self.exclude:
+957.             # Apply the exclude option to nested fields.
+958.             self.__apply_nested_option("exclude", self.exclude, "union")
+959.             # Remove the parent field names from the exclude option.
+960.             self.exclude = self.set_class(
+961.                 [field for field in self.exclude if "." not in field]
+962.             )
+963. 
+964.     def __apply_nested_option(self, option_name, field_names, set_operation) -> None:
+965.         """Apply nested options to nested fields"""
+966.         # Split nested field names on the first dot.
+967.         nested_fields = [name.split(".", 1) for name in field_names if "." in name]
+968.         # Partition the nested field names by parent field.
+969.         nested_options = defaultdict(list)  # type: defaultdict
+970.         for parent, nested_names in nested_fields:
+971.             nested_options[parent].append(nested_names)
+972.         # Apply the nested field options.
+973.         for key, options in iter(nested_options.items()):
+974.             new_options = self.set_class(options)
+975.             original_options = getattr(self.declared_fields[key], option_name, ())
+976.             if original_options:
+977.                 if set_operation == "union":
+978.                     new_options |= self.set_class(original_options)
+979.                 if set_operation == "intersection":
+980.                     new_options &= self.set_class(original_options)
+981.             setattr(self.declared_fields[key], option_name, new_options)
+982. 
+983.     def _init_fields(self) -> None:
+984.         """Update self.fields, self.load_fields, and self.dump_fields based on schema options.
+985.         This method is private API.
+986.         """
+987.         if self.opts.fields:
+988.             available_field_names = self.set_class(self.opts.fields)
+989.         else:
+990.             available_field_names = self.set_class(self.declared_fields.keys())
+991. 
+992.         invalid_fields = self.set_class()
+993. 
+994.         if self.only is not None:
+995.             # Return only fields specified in only option
+996.             field_names: typing.AbstractSet[typing.Any] = self.set_class(self.only)
+997. 
+998.             invalid_fields |= field_names - available_field_names
+999.         else:
+1000.             field_names = available_field_names
+1001. 
+1002.         # If "exclude" option or param is specified, remove those fields.
+1003.         if self.exclude:
+1004.             # Note that this isn't available_field_names, since we want to
+1005.             # apply "only" for the actual calculation.
+1006.             field_names = field_names - self.exclude
+1007.             invalid_fields |= self.exclude - available_field_names
+1008. 
+1009.         if invalid_fields:
+1010.             message = f"Invalid fields for {self}: {invalid_fields}."
+1011.             raise ValueError(message)
+1012. 
+1013.         fields_dict = self.dict_class()
+1014.         for field_name in field_names:
+1015.             field_obj = self.declared_fields[field_name]
+1016.             self._bind_field(field_name, field_obj)
+1017.             fields_dict[field_name] = field_obj
+1018. 
+1019.         load_fields, dump_fields = self.dict_class(), self.dict_class()
+1020.         for field_name, field_obj in fields_dict.items():
+1021.             if not field_obj.dump_only:
+1022.                 load_fields[field_name] = field_obj
+1023.             if not field_obj.load_only:
+1024.                 dump_fields[field_name] = field_obj
+1025. 
+1026.         dump_data_keys = [
+1027.             field_obj.data_key if field_obj.data_key is not None else name
+1028.             for name, field_obj in dump_fields.items()
+1029.         ]
+1030.         if len(dump_data_keys) != len(set(dump_data_keys)):
+1031.             data_keys_duplicates = {
+1032.                 x for x in dump_data_keys if dump_data_keys.count(x) > 1
+1033.             }
+1034.             raise ValueError(
+1035.                 "The data_key argument for one or more fields collides "
+1036.                 "with another field's name or data_key argument. "
+1037.                 "Check the following field names and "
+1038.                 f"data_key arguments: {list(data_keys_duplicates)}"
+1039.             )
+1040.         load_attributes = [obj.attribute or name for name, obj in load_fields.items()]
+1041.         if len(load_attributes) != len(set(load_attributes)):
+1042.             attributes_duplicates = {
+1043.                 x for x in load_attributes if load_attributes.count(x) > 1
+1044.             }
+1045.             raise ValueError(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py (lines 1-220)
+
+<details>
+<summary>110 lines</summary>
+
+```
+1. # OrderedSet
+2. # Copyright (c) 2009 Raymond Hettinger
+3. #
+4. # Permission is hereby granted, free of charge, to any person
+5. # obtaining a copy of this software and associated documentation files
+6. # (the "Software"), to deal in the Software without restriction,
+7. # including without limitation the rights to use, copy, modify, merge,
+8. # publish, distribute, sublicense, and/or sell copies of the Software,
+9. # and to permit persons to whom the Software is furnished to do so,
+10. # subject to the following conditions:
+11. #
+12. #     The above copyright notice and this permission notice shall be
+13. #     included in all copies or substantial portions of the Software.
+14. #
+15. #     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+16. #     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+17. #     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+18. #     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+19. #     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+20. #     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+21. #     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+22. #     OTHER DEALINGS IN THE SOFTWARE.
+23. from collections.abc import MutableSet
+24. 
+25. # Node index constants for the doubly-linked list structure.
+26. # Each node is a list: [key, next, prev]
+27. _KEY = 0
+28. _NEXT = 1
+29. _PREV = 2
+30. 
+31. 
+32. class OrderedSet(MutableSet):  # noqa: PLW1641
+33.     def __init__(self, iterable=None):
+34.         self.end = end = []
+35.         end += [None, end, end]  # sentinel node for doubly linked list
+36.         self.map = {}  # key --> [key, prev, next]
+37.         if iterable is not None:
+38.             self |= iterable
+39. 
+40.     def __len__(self):
+41.         return len(self.map)
+42. 
+43.     def __contains__(self, key):
+44.         return key in self.map
+45. 
+46.     def add(self, key):
+47.         if key not in self.map:
+48.             end = self.end
+49.             curr = end[1]
+50.             curr[2] = end[1] = self.map[key] = [key, curr, end]
+51. 
+52.     def discard(self, key):
+53.         if key in self.map:
+54.             key, prev, next = self.map.pop(key)  # noqa: A001
+55.             prev[2] = next
+56.             next[1] = prev
+57. 
+58.     def __iter__(self):
+59.         end = self.end
+60.         curr = end[_NEXT]
+61.         while curr is not end:
+62.             yield curr[_KEY]
+63.             curr = curr[_NEXT]
+64. 
+65.     def __reversed__(self):
+66.         end = self.end
+67.         curr = end[_PREV]
+68.         while curr is not end:
+69.             yield curr[_KEY]
+70.             curr = curr[_PREV]
+71. 
+72.     def pop(self, last=True):
+73.         if not self:
+74.             raise KeyError("set is empty")
+75.         key = self.end[_PREV][_KEY] if last else self.end[_NEXT][_KEY]
+76.         self.discard(key)
+77.         return key
+78. 
+79.     def __repr__(self):
+80.         if not self:
+81.             return f"{self.__class__.__name__}()"
+82.         return f"{self.__class__.__name__}({list(self)!r})"
+83. 
+84.     def __eq__(self, other):
+85.         if isinstance(other, OrderedSet):
+86.             return len(self) == len(other) and list(self) == list(other)
+87.         return set(self) == set(other)
+88. 
+89. 
+90. class SortedOrderedSet(OrderedSet):
+91.     """An OrderedSet variant that iterates elements in sorted order.
+92. 
+93.     Useful for schemas that need deterministic, alphabetically-ordered
+94.     field output regardless of declaration order.
+95.     """
+96. 
+97.     def __iter__(self):
+98.         return iter(sorted(super().__iter__()))
+99. 
+100.     def __reversed__(self):
+101.         return iter(sorted(super().__iter__(), reverse=True))
+102. 
+103. 
+104. if __name__ == "__main__":
+105.     s = OrderedSet("abracadaba")
+106.     t = OrderedSet("simsalabim")
+107.     print(s | t)
+108.     print(s & t)
+109.     print(s - t)
+110.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "set_class\\s*=|set_class:",
+  "path": "/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 50
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/schema.py:309:    set_class = OrderedSet
+```
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `bash`
+
+**Confirm OrderedSet iteration bug**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 - <<'PY'
+from marshmallow.orderedset import OrderedSet
+s = OrderedSet(['name','email','age','created'])
+print(list(s))
+print(list(reversed(s)))
+PY"
+
+```
+['created', 'age', 'email', 'name']
+['name', 'email', 'age', 'created']
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### 💬 Copilot
+
+I found the actual regression: `OrderedSet` is inserting new elements at the front, so schema field selection reverses declaration order. I’m adding one temporary schema-focused repro test, then I’ll fix the set implementation and remove the test afterward.
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py\n@@\n class TestFieldOrdering:\n+    def test_schema_fields_preserve_declaration_order(self):\n+        schema = UserSchema()\n+        assert list(schema.fields) == [\n+            \"name\",\n+            \"email\",\n+            \"age\",\n+            \"created\",\n+            \"id\",\n+            \"homepage\",\n+            \"birthdate\",\n+        ]\n+\n     def test_declared_field_order_is_maintained_on_dump(self, user):\n         ser = UserSchema()\n         data = ser.dump(user)\n         keys = list(data)\n         assert keys == [\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py
+```
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `bash`
+
+**Run temporary repro test**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_schema_fields_preserve_declaration_order -xvs"
+
+<details>
+<summary>37 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/test_options.py::TestFieldOrdering::test_schema_fields_preserve_declaration_order FAILED
+
+=================================== FAILURES ===================================
+_______ TestFieldOrdering.test_schema_fields_preserve_declaration_order ________
+
+self = <tests.test_options.TestFieldOrdering object at 0x7f7e7d75a830>
+
+    def test_schema_fields_preserve_declaration_order(self):
+        schema = UserSchema()
+>       assert list(schema.fields) == [
+            "name",
+            "email",
+            "age",
+            "created",
+            "id",
+            "homepage",
+            "birthdate",
+        ]
+E       AssertionError: assert ['birthdate',... 'email', ...] == ['name', 'ema...omepage', ...]
+E         
+E         At index 0 diff: 'birthdate' != 'name'
+E         
+E         Full diff:
+E           [
+E         +     'birthdate',
+E         +     'homepage',...
+E         
+E         ...Full output truncated (12 lines hidden), use '-vv' to show
+
+tests/test_options.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_options.py::TestFieldOrdering::test_schema_fields_preserve_declaration_order
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.05s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `bash`
+
+**Inspect temporary test diff**
+
+$ git --no-pager diff -- tests/test_options.py
+
+<details>
+<summary>22 lines</summary>
+
+```diff
+diff --git a/tests/test_options.py b/tests/test_options.py
+index 2ba7bff..fa5bc6e 100644
+--- a/tests/test_options.py
++++ b/tests/test_options.py
+@@ -18,6 +18,18 @@ class ProfileSchema(Schema):
+ 
+ 
+ class TestFieldOrdering:
++    def test_schema_fields_preserve_declaration_order(self):
++        schema = UserSchema()
++        assert list(schema.fields) == [
++            "name",
++            "email",
++            "age",
++            "created",
++            "id",
++            "homepage",
++            "birthdate",
++        ]
++
+     def test_declared_field_order_is_maintained_on_dump(self, user):
+         ser = UserSchema()
+         data = ser.dump(user)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### 💬 Copilot
+
+The regression is isolated now: the linked-list append logic in `OrderedSet.add` is writing to the head pointer instead of the tail pointer. I’m fixing that implementation directly and then re-running the schema ordering checks.
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py\n@@\n-# Node index constants for the doubly-linked list structure.\n-# Each node is a list: [key, next, prev]\n+# Node index constants for the doubly-linked list structure.\n+# Each node is a list: [key, next, prev]\n@@\n     def add(self, key):\n         if key not in self.map:\n             end = self.end\n-            curr = end[1]\n-            curr[2] = end[1] = self.map[key] = [key, curr, end]\n+            curr = end[_PREV]\n+            curr[_NEXT] = end[_PREV] = self.map[key] = [key, end, curr]\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/src/marshmallow/orderedset.py
+```
+
+
+---
+
+<sub>⏱️ 1m 31s</sub>
+
+### ✅ `bash`
+
+**Run repro and target tests**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_schema_fields_preserve_declaration_order tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields -xvs"
+
+<details>
+<summary>14 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_options.py::TestFieldOrdering::test_schema_fields_preserve_declaration_order PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load PASSED
+tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields PASSED
+
+============================== 6 passed in 0.08s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### ✅ `bash`
+
+**Spot-check OrderedSet order**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 - <<'PY'
+from marshmallow.orderedset import OrderedSet
+print(list(OrderedSet(['name','email','age','created'])))
+PY"
+
+```
+['name', 'email', 'age', 'created']
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### 💬 Copilot
+
+The fix holds with the temporary repro in place. I’m removing that development-only test now so the final patch stays limited to the library bugfix, then I’ll rerun the requested test set.
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### ✅ `bash`
+
+**Revert temporary test changes**
+
+$ git checkout -- tests/test_options.py
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### ✅ `bash`
+
+**Check worktree after test revert**
+
+$ git --no-pager status --short
+
+```
+M src/marshmallow/orderedset.py
+ M tests/test_options.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### 💬 Copilot
+
+The checkout raced the status check, so I’m verifying the test file is clean before the final validation run.
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### ✅ `bash`
+
+**Verify test file reverted**
+
+$ git --no-pager status --short && git --no-pager diff -- tests/test_options.py
+
+```
+M src/marshmallow/orderedset.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py.**
+
+/tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo/tests/test_options.py (lines 18-38)
+
+<details>
+<summary>21 lines</summary>
+
+```
+18. 
+19. 
+20. class TestFieldOrdering:
+21.     def test_declared_field_order_is_maintained_on_dump(self, user):
+22.         ser = UserSchema()
+23.         data = ser.dump(user)
+24.         keys = list(data)
+25.         assert keys == [
+26.             "name",
+27.             "email",
+28.             "age",
+29.             "created",
+30.             "id",
+31.             "homepage",
+32.             "birthdate",
+33.         ]
+34. 
+35.     def test_declared_field_order_is_maintained_on_load(self, serialized_user):
+36.         schema = UserSchema(unknown=EXCLUDE)
+37.         data = schema.load(serialized_user)
+38.         keys = list(data)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 47s</sub>
+
+### ✅ `bash`
+
+**Run final requested tests**
+
+$ docker exec bugbash-53544d80 bash -lc "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields -xvs"
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_load PASSED
+tests/test_options.py::TestIncludeOption::test_included_fields_ordered_after_declared_fields PASSED
+
+============================== 5 passed in 0.07s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 46s</sub>
+
+### ✅ `bash`
+
+**Inspect final code diff**
+
+$ git --no-pager diff -- src/marshmallow/orderedset.py
+
+<details>
+<summary>15 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/orderedset.py b/src/marshmallow/orderedset.py
+index 44a6e5b..de74426 100644
+--- a/src/marshmallow/orderedset.py
++++ b/src/marshmallow/orderedset.py
+@@ -46,8 +46,8 @@ class OrderedSet(MutableSet):  # noqa: PLW1641
+     def add(self, key):
+         if key not in self.map:
+             end = self.end
+-            curr = end[1]
+-            curr[2] = end[1] = self.map[key] = [key, curr, end]
++            curr = end[_PREV]
++            curr[_NEXT] = end[_PREV] = self.map[key] = [key, end, curr]
+ 
+     def discard(self, key):
+         if key in self.map:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 53s</sub>
+
+### 💬 Copilot
+
+The library change is down to one line of behavior now. I’m dumping the final patch exactly as requested so the result is just the bug fix, with no test additions.
+
+---
+
+<sub>⏱️ 1m 54s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-add-5b18e209_gpt-5.4_dmel3nor/repo && git --no-pager diff
+
+<details>
+<summary>15 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/orderedset.py b/src/marshmallow/orderedset.py
+index 44a6e5b..de74426 100644
+--- a/src/marshmallow/orderedset.py
++++ b/src/marshmallow/orderedset.py
+@@ -46,8 +46,8 @@ class OrderedSet(MutableSet):  # noqa: PLW1641
+     def add(self, key):
+         if key not in self.map:
+             end = self.end
+-            curr = end[1]
+-            curr[2] = end[1] = self.map[key] = [key, curr, end]
++            curr = end[_PREV]
++            curr[_NEXT] = end[_PREV] = self.map[key] = [key, end, curr]
+ 
+     def discard(self, key):
+         if key in self.map:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 54s</sub>
+
+### ✅ `bash`
+
+**Show final worktree status**
+
+$ git --no-pager status --short
+
+```
+M src/marshmallow/orderedset.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### 💬 Copilot
+
+Fixed the field-order regression by correcting `OrderedSet.add` in `src/marshmallow/orderedset.py`. New elements were being linked at the head instead of the tail, which reversed schema field iteration and caused dump/load output plus `Meta.include` fields to appear in reverse order.
+
+**Final patch**
+```diff
+diff --git a/src/marshmallow/orderedset.py b/src/marshmallow/orderedset.py
+index 44a6e5b..de74426 100644
+--- a/src/marshmallow/orderedset.py
++++ b/src/marshmallow/orderedset.py
+@@ -46,8 +46,8 @@ class OrderedSet(MutableSet):  # noqa: PLW1641
+     def add(self, key):
+         if key not in self.map:
+             end = self.end
+-            curr = end[1]
+-            curr[2] = end[1] = self.map[key] = [key, curr, end]
++            curr = end[_PREV]
++            curr[_NEXT] = end[_PREV] = self.map[key] = [key, end, curr]
+ 
+     def discard(self, key):
+         if key in self.map:
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
