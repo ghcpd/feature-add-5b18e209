@@ -46,8 +46,8 @@ class OrderedSet(MutableSet):  # noqa: PLW1641
     def add(self, key):
         if key not in self.map:
             end = self.end
-            curr = end[1]
-            curr[2] = end[1] = self.map[key] = [key, curr, end]
+            curr = end[_PREV]
+            curr[_NEXT] = self.map[key] = end[_PREV] = [key, end, curr]
 
     def discard(self, key):
         if key in self.map:
